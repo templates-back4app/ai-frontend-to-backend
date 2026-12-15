@@ -4,7 +4,7 @@ Start: 2026-12-14T15:01:15Z
 
 ## Commands run (all inside this folder)
 
-1. `mkdir -p ~/Projects/happy-tails-lab/frontend` and `date -u +%Y-%m-%dT%H:%M:%SZ` (start time above); `node -v` (v25.8.1), `npm -v` (11.11.0)
+1. `mkdir -p ~/Projects/dog-walks-lab/frontend` and `date -u +%Y-%m-%dT%H:%M:%SZ` (start time above); `node -v` (v25.8.1), `npm -v` (11.11.0)
 2. `npm install react react-dom react-router-dom @fontsource-variable/fraunces`
 3. `npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom vitest jsdom @testing-library/react @testing-library/user-event`
 4. `npm install -D @types/node`

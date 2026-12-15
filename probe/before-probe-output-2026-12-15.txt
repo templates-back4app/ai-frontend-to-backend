@@ -4,9 +4,9 @@ PROBE {
   "customerAsksForAllBookings": "refused: Your account is not allowed to do that.",
   "afterEditingRoleInStorage": "returned 1",
   "storageKeys": [
-    "happytails.users.v1",
-    "happytails.bookings.v1",
-    "happytails.session.v1"
+    "dogwalks.users.v1",
+    "dogwalks.bookings.v1",
+    "dogwalks.session.v1"
   ]
 }
- ✓ src/lib/before-probe.test.ts > probe 43ms
+ ✓ src/lib/before-probe.test.ts > probe 44ms

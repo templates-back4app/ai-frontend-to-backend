@@ -15,9 +15,9 @@ import { DEMO_OWNER } from './demo'
 import type { Booking, NewBookingInput, OwnerBooking, Role, SignUpInput, User } from './types'
 
 export const STORAGE_KEYS = {
-  users: 'happytails.users.v1',
-  bookings: 'happytails.bookings.v1',
-  session: 'happytails.session.v1',
+  users: 'dogwalks.users.v1',
+  bookings: 'dogwalks.bookings.v1',
+  session: 'dogwalks.session.v1',
 } as const
 
 const PBKDF2_ITERATIONS = 150_000

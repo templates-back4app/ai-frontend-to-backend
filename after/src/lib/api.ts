@@ -12,7 +12,7 @@
 import { PARSE_APP_ID, PARSE_JS_KEY, PARSE_SERVER_URL } from './config'
 import type { Booking, NewBookingInput, OwnerBooking, SignUpInput, User } from './types'
 
-export const SESSION_STORAGE_KEY = 'happytails.session.v2'
+export const SESSION_STORAGE_KEY = 'dogwalks.session.v2'
 
 const MIN_PASSWORD_LENGTH = 8
 const MAX_NOTES_LENGTH = 500

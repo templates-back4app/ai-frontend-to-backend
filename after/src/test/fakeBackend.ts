@@ -29,7 +29,7 @@ interface FakeBooking {
   completedAt: string | null
 }
 
-export const TEST_OWNER = { name: 'Happy Tails Owner', email: 'owner@happytails.example', password: 'owner-test-password' }
+export const TEST_OWNER = { name: 'Dog Walks Owner', email: 'owner@dogwalks.example', password: 'owner-test-password' }
 
 class Refusal extends Error {
   code: number

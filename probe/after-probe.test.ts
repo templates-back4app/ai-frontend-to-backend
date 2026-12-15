@@ -24,7 +24,7 @@ it('probe', async () => {
   const stamp = Date.now().toString(36)
 
   const phone = await device() // the customer's browser
-  const ana = await phone.api.signUp({ name: 'Ana', email: `probe-ana-${stamp}@happytails.example`, password: 'Pr0be-' + crypto.randomUUID() })
+  const ana = await phone.api.signUp({ name: 'Ana', email: `probe-ana-${stamp}@dogwalks.example`, password: 'Pr0be-' + crypto.randomUUID() })
   const booking = await phone.api.createBooking(walk)
   out.customerSeesOwnBookings = (await phone.api.listMyBookings()).length
 
@@ -39,7 +39,7 @@ it('probe', async () => {
   out.customerAsksForAllBookings = await phone.api.listAllBookings().then((r) => `returned ${r.length}`, (e) => `refused: ${e.message}`)
   // ...and editing the browser's storage changes nothing, because the role is not stored there
   out.storageKeys = Array.from({ length: phone.storage.length }, (_, i) => phone.storage.key(i))
-  phone.storage.setItem('happytails.users.v1', JSON.stringify([{ id: ana.id, email: ana.email, role: 'owner' }]))
+  phone.storage.setItem('dogwalks.users.v1', JSON.stringify([{ id: ana.id, email: ana.email, role: 'owner' }]))
   phone.storage.setItem('role', 'owner')
   out.afterEditingRoleInStorage = await phone.api.listAllBookings().then((r) => `returned ${r.length}`, (e) => `refused: ${e.message}`)
   out.whoTheServerSaysTheCustomerIs = (await phone.api.getCurrentUser())?.role

@@ -2,7 +2,7 @@
 
 [![Deploy on Back4app](https://img.shields.io/badge/Deploy%20on-Back4app-1568B8?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDJMMiA3djEwbDEwIDUgMTAtNVY3eiIvPjwvc3ZnPg==)](https://www.back4app.com/signup?utm_source=github&utm_medium=repo&utm_campaign=ai-frontend-to-backend)
 
-**An AI built your front end and it "works". What is missing, and what does adding a real backend change?** Happy Tails is a dog-walking booking site generated in one prompt (`before/`). It keeps accounts and bookings in the visitor's browser. `after/` is the same site after a second prompt connected it to a [Back4app](https://www.back4app.com/) backend through the Back4app backend MCP server. `probe/` holds the checks we ran on both, from the outside.
+**An AI built your front end and it "works". What is missing, and what does adding a real backend change?** Dog Walks is a dog-walking booking site generated in one prompt (`before/`). It keeps accounts and bookings in the visitor's browser. `after/` is the same site after a second prompt connected it to a [Back4app](https://www.back4app.com/) backend through the Back4app backend MCP server. `probe/` holds the checks we ran on both, from the outside.
 
 Measured on December 15, 2026. Before: the owner, signing in on a second device, saw **0** of the customer's bookings; a customer became "owner" by editing one word in browser storage; the owner's password was inside the site's JavaScript. After: the owner saw the booking from another device, the same edit was refused, the password was gone from the bundle, and the live backend passed **38 of 39** outside checks. **15 of 22** source files did not change.
 

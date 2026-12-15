@@ -1,5 +1,5 @@
 /**
- * Happy Tails: server-side rules (Back4app Cloud Code, Parse Server).
+ * Dog Walks: server-side rules (Back4app Cloud Code, Parse Server).
  *
  * The Booking class is closed to browsers: its class-level permissions allow nothing,
  * so the only way to read or write a booking is through the functions in this file.

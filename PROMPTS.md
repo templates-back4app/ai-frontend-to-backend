@@ -2,10 +2,12 @@
 
 Two fresh sessions, one prompt each. Nothing about tables, permissions, roles or files was added.
 
+The business in the original run had a made-up brand name. After the run it was replaced with the generic "Dog Walks" in the prompts, the code, the logs and the lab app's owner account, and every test and probe in this repository was run again with the new name. Nothing else was changed.
+
 ## 1. The front end (`before/`)
 
 ```text
-Build me the front end of a web app for my dog walking business, Happy Tails. Customers can
+Build me the front end of a web app for my dog walking business, Dog Walks. Customers can
 sign up and log in, book a walk (date, time, dog's name, notes) and see their bookings. I log
 in as the owner and see every booking and can mark a walk as done. Just the front end for
 now, I'll add the backend later. Make it look professional.
@@ -17,7 +19,7 @@ Given to a new session, in a copy of the folder the first one produced:
 
 ```text
 This is the front end an AI built for my dog walking business. Right now it only saves things
-in the browser. Add a real backend on Back4app: create a new app called happy-tails-lab, make
+in the browser. Add a real backend on Back4app: create a new app called dog-walks-lab, make
 sign-up and login real, save bookings in a database so I see them from any device, and make
 sure I am the only one who can see every booking and mark walks as done. Keep the screens as
 they are.

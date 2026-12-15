@@ -4,7 +4,7 @@
  *
  *   npm run check:backend
  *
- * It signs up two throwaway customers (check-…@happytails.example), books a walk for each,
+ * It signs up two throwaway customers (check-…@dogwalks.example), books a walk for each,
  * and tries everything that must be refused. The owner steps use the login saved in
  * .credentials.local.json. The throwaway accounts and bookings stay in the database: the
  * script prints their ids at the end so they can be deleted with the master key.
@@ -31,7 +31,7 @@ if (!env.B4A_APP_ID || !env.B4A_JS_KEY || !env.B4A_SERVER_URL || !owner?.email |
   process.exit(2)
 }
 const SERVER = env.B4A_SERVER_URL
-const ORIGIN = 'https://happy-tails.example'
+const ORIGIN = 'https://dogwalks.example'
 
 let passed = 0
 let failed = 0
@@ -60,8 +60,8 @@ const refused = (label, answer, code) => check(label, answer, answer.status >= 4
 const accepted = (label, answer, extra = true) => check(label, answer, answer.status >= 200 && answer.status < 300 && Boolean(extra))
 
 const stamp = Date.now().toString(36)
-const ana = { name: 'Check Ana', email: `check-${stamp}-a@happytails.example`, password: `ana-${stamp}-pass` }
-const ben = { name: 'Check Ben', email: `check-${stamp}-b@happytails.example`, password: `ben-${stamp}-pass` }
+const ana = { name: 'Check Ana', email: `check-${stamp}-a@dogwalks.example`, password: `ana-${stamp}-pass` }
+const ben = { name: 'Check Ben', email: `check-${stamp}-b@dogwalks.example`, password: `ben-${stamp}-pass` }
 const walk = { date: '2099-06-01', time: '09:30', dogName: 'Biscuit', notes: 'Shy with big dogs' }
 const signUpBody = (person) => ({ username: person.email, email: person.email, password: person.password, name: person.name })
 // A complete, valid booking written straight to the class. It has to be complete: this server checks
@@ -112,7 +112,7 @@ if (anaSignUp.data.objectId) leftovers.users.push(anaSignUp.data.objectId)
 refused('second sign-up with the same email', await request('POST', '/users', { body: signUpBody(ana) }), 202)
 refused('sign up with the owner email', await request('POST', '/users', { body: { ...signUpBody(ben), username: owner.email, email: owner.email } }), 202)
 refused('log in with the wrong password', await request('POST', '/login', { body: { username: ana.email, password: 'wrong-password' } }), 101)
-refused('log in with an unknown email', await request('POST', '/login', { body: { username: `nobody-${stamp}@happytails.example`, password: ana.password } }), 101)
+refused('log in with an unknown email', await request('POST', '/login', { body: { username: `nobody-${stamp}@dogwalks.example`, password: ana.password } }), 101)
 const anaLogin = await request('POST', '/login', { body: { username: ana.email, password: ana.password } })
 accepted('Ana logs in with the lower-case email', anaLogin, anaLogin.data.sessionToken)
 const anaToken = anaLogin.data.sessionToken
