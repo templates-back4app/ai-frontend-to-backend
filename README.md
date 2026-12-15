@@ -30,10 +30,15 @@ The one failing outside check after the change is an app setting, not the genera
 | `src/pages/Login.tsx`, `src/components/Layout.tsx`, `src/styles.css` | the "fill in the owner login" box and the preview bar removed |
 | `src/lib/config.ts` | added: server URL, application id, JavaScript key |
 | `cloud/main.js` | added: 206 lines of server-side rules, five functions |
+| `src/lib/api.test.ts`, `src/App.test.tsx` | edited: the tests run against an in-memory stand-in for the backend |
+| `src/test/fakeBackend.ts`, `scripts/check-backend.mjs` | added: that stand-in, and the session's own check |
 | The six other screens | unchanged |
+
+In all: 15 of the 22 source files unchanged, 6 edited, 1 deleted, 4 added.
 
 ## What is in here
 
+- `AGENTS.md` — the short version for an AI agent: what needs a person, the commands, the success criteria, what to do when a step fails, how to clean up.
 - `PROMPTS.md` — the two prompts and how the sessions were run.
 - `before/` — the generated front end, untouched: Vite, React, TypeScript. `before/RUN-LOG.md` is its session's log.
 - `after/` — the same project with the backend: `cloud/main.js`, the rewritten `src/lib/api.ts`, and the session's own check `scripts/check-backend.mjs` (62 passed, 1 failed on its last run). `after/RUN-LOG.md` lists every MCP tool call and every error.
@@ -69,12 +74,12 @@ node probe/probe.mjs --env after/.env --credentials after/.credentials.local.jso
 node probe/cleanup.mjs --env after/.env
 ```
 
-To run a two-device probe, copy the test into the project's `src/lib/` folder and run it with Vitest: `before-probe.test.ts` into `before/`, `after-probe.test.ts` into `after/` (the second one needs `OWNER_CREDENTIALS` and `LEFTOVERS` set to file paths, and the two public values in `src/lib/config.ts`).
+`AGENTS.md` has the exact command for the two-device probe and the success criteria. In short: copy the test into the project's `src/lib/` folder and run it with Vitest: `before-probe.test.ts` into `before/`, `after-probe.test.ts` into `after/` (the second one needs `OWNER_CREDENTIALS` and `LEFTOVERS` set to file paths, and the two public values in `src/lib/config.ts`).
 
 ## Limits
 
-- The site was built and tested from code; it was not clicked through in a real browser and is not hosted anywhere.
+- The site is not hosted anywhere. Both versions were opened in a real browser only for the article's three screenshots; everything else was tested from code.
 - No email verification, password reset or rate limiting is set up. The owner account uses a placeholder email.
-- The probe was run from one machine in Europe against an app hosted in USA East; `listMyBookings` took a median of 415 ms over 20 calls.
+- The probe was run from one machine in Europe against an app hosted in USA East; `listMyBookings` took a median of 423 ms over 20 calls.
 
 MIT licensed.
