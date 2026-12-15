@@ -11,7 +11,7 @@
 export const PREVIEW_MODE = true
 
 export const DEMO_OWNER = {
-  name: 'Dog Walks Owner',
-  email: 'owner@dogwalks.example',
+  name: 'Example Dog Walking Owner',
+  email: 'owner@dogwalking.example',
   password: 'walkies-preview-2026',
 }

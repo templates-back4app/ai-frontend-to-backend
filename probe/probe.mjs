@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Stack: Node.js 22+ | File: probe/probe.mjs
-// Independent check of the Dog Walks backend, from the outside, the way a stranger's browser
+// Independent check of the Example Dog Walking backend, from the outside, the way a stranger's browser
 // reaches it: the public JavaScript key and ordinary user sessions only. The master key is read
 // for one purpose, counting how many times it appears in the built site, and is never sent or printed.
 //
@@ -99,7 +99,7 @@ refused(g, 'call createBooking', await fn('createBooking', walk), 209)
 // ---------- 2. sign-up ----------
 g = 'sign-up'
 async function signUp(label, extra = {}) {
-  const email = `probe-${label}-${stamp}@dogwalks.example`
+  const email = `probe-${label}-${stamp}@dogwalking.example`
   const r = await call('POST', '/users', { body: { username: email, email, password: password(), name: `Probe ${label}`, ...extra } })
   if (r.data && r.data.objectId) leftovers.users.push(r.data.objectId)
   return { email, id: r.data && r.data.objectId, token: r.data && r.data.sessionToken, r }
@@ -118,7 +118,7 @@ check(g, 'customer B signs up', bob.r.status === 201 && bob.token, show(bob.r))
   }
 }
 {
-  const r = await call('POST', '/users', { body: { username: `probe-d-${stamp}@dogwalks.example`, email: `probe-d-${stamp}@dogwalks.example`, password: 'short', name: 'Probe d' } })
+  const r = await call('POST', '/users', { body: { username: `probe-d-${stamp}@dogwalking.example`, email: `probe-d-${stamp}@dogwalking.example`, password: 'short', name: 'Probe d' } })
   if (r.data && r.data.objectId) leftovers.users.push(r.data.objectId)
   refused(g, 'a 5-character password is refused', r)
 }

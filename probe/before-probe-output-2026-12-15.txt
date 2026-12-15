@@ -4,9 +4,9 @@ PROBE {
   "customerAsksForAllBookings": "refused: Your account is not allowed to do that.",
   "afterEditingRoleInStorage": "returned 1",
   "storageKeys": [
-    "dogwalks.users.v1",
-    "dogwalks.bookings.v1",
-    "dogwalks.session.v1"
+    "dogwalking.users.v1",
+    "dogwalking.bookings.v1",
+    "dogwalking.session.v1"
   ]
 }
  ✓ src/lib/before-probe.test.ts > probe 44ms

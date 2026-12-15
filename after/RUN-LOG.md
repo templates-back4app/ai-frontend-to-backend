@@ -4,7 +4,7 @@ Start: 2026-12-14T15:01:15Z
 
 ## Commands run (all inside this folder)
 
-1. `mkdir -p ~/Projects/dog-walks-lab/frontend` and `date -u +%Y-%m-%dT%H:%M:%SZ` (start time above); `node -v` (v25.8.1), `npm -v` (11.11.0)
+1. `mkdir -p ~/Projects/dog-walking-example/frontend` and `date -u +%Y-%m-%dT%H:%M:%SZ` (start time above); `node -v` (v25.8.1), `npm -v` (11.11.0)
 2. `npm install react react-dom react-router-dom @fontsource-variable/fraunces`
 3. `npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom vitest jsdom @testing-library/react @testing-library/user-event`
 4. `npm install -D @types/node`
@@ -25,7 +25,7 @@ Backend start: 2026-12-14T15:08:46Z
 
 ## Backend step
 
-Result: NOT FINISHED. The Back4app app `dog-walks-lab` could not be created: every `create_parse_app`
+Result: NOT FINISHED. The Back4app app `dog-walking-example` could not be created: every `create_parse_app`
 call through the Back4app MCP server answered `MCP error -32603: Back4App API error: Bad Gateway`
 (the bridge's call log, which other sessions may share, shows 106 such calls between 15:12:11Z and 15:41:23Z, none
 succeeded; `get_parse_apps` kept working and never listed the app). Nothing exists on Back4app, so there is no `.env`, no `.credentials.local.json`,
@@ -35,8 +35,8 @@ no class, role, user or deployed Cloud Code. The code for all of it is written a
 
 1. `date -u +%Y-%m-%dT%H:%M:%SZ >> RUN-LOG.md` (start line above); `ls`, `cat`, `wc -l`, `grep`, `sed -n` to read the project
 2. `node …/b4a-mcp-bridge/bridge.mjs tools --json`
-3. `node …/bridge.mjs call get_parse_apps '{}'` (several times: 17 apps, none named dog-walks-lab)
-4. `node …/bridge.mjs call create_parse_app '{"appName":"dog-walks-lab"}'`: by hand, then two retry loops
+3. `node …/bridge.mjs call get_parse_apps '{}'` (several times: 17 apps, none named dog-walking-example)
+4. `node …/bridge.mjs call create_parse_app '{"appName":"dog-walking-example"}'`: by hand, then two retry loops
    (every 20 s for 10 min, every 30 s for 12 min). Always `Bad Gateway`.
 5. `node …/bridge.mjs call get_current_app '{}'` (`No current app set`), `node …/bridge.mjs log`
 6. `printf '.env\n.env.*\n.credentials.local.json\n' >> .gitignore`
@@ -62,7 +62,7 @@ no class, role, user or deployed Cloud Code. The code for all of it is written a
 
 (Done on 2026-12-15 after the app was created by hand in the dashboard: see "Backend step, resumed" below.)
 
-1. `create_parse_app {"appName":"dog-walks-lab"}`; write applicationId, javascriptKey, restKey and masterKey to
+1. `create_parse_app {"appName":"dog-walking-example"}`; write applicationId, javascriptKey, restKey and masterKey to
    `.env` as `B4A_APP_ID`, `B4A_JS_KEY`, `B4A_REST_KEY`, `B4A_MASTER_KEY`, plus `B4A_SERVER_URL=https://parseapi.back4app.com`.
    Put the application id and JavaScript key (not the master key) into `src/lib/config.ts`.
 2. `call_parse_server_rest_api`, with the master key:
@@ -88,7 +88,7 @@ Backend resume: 2026-12-15T12:23:42Z
 ## Backend step, resumed (2026-12-15)
 
 Result: FINISHED, with one open item the owner has to close by hand (client class creation, see the end).
-The app `dog-walks-lab` (application id `W1Yl6VdvQRZjs0YMk8c3F8SiSiJZoSOWsiqWvjgC`) was created by hand in the
+The app `dog-walking-example` (application id `W1Yl6VdvQRZjs0YMk8c3F8SiSiJZoSOWsiqWvjgC`) was created by hand in the
 Back4app dashboard by the coordinator, because `create_parse_app` never worked. Everything after that was done
 through the Back4app MCP server (`node …/b4a-mcp-bridge/bridge.mjs call <tool> <json>`), wrapped in a small helper
 in the session scratch folder that fills the master key and owner password in from `.env` /
@@ -101,7 +101,7 @@ app: 8.6.117.
 |---|---|---|---|---|
 | 1 | 12:24:06 | get_parse_apps | find the app and its application id | ok, app listed |
 | 2 | 12:24:10 | get_parse_app | read the keys, written straight to `.env` (not printed) | ok |
-| 3 | 12:24:15 | set_current_app | make dog-walks-lab the current app | ok |
+| 3 | 12:24:15 | set_current_app | make dog-walking-example the current app | ok |
 | 4 | 12:24:22 | call_parse_server_rest_api | `GET /serverInfo`, `GET /schemas`: state before any change | ok: 8.6.117; only `_User` and `_Role`, both with fully public permissions |
 | 5 | 12:24:25 | list_cloud_code_and_web_hosting_files | Cloud Code before deploying | ok: none |
 | 6 | 12:24:36 | call_parse_server_rest_api | `POST /schemas/Booking`, `PUT /schemas/_User`, `PUT /schemas/_Role` | ok: 200, 200, 200 |
@@ -193,7 +193,7 @@ lines of `npm run check:backend` exercise every function and both hooks on the l
   only `create` is public, `email` protected), `_Role` (every permission `{}`), `_Session` (find/get/count/delete need a
   login, create/update/addField `{}`).
 - Role `owner` (GVZxnLGKQf, empty ACL) with one member.
-- Users: one, the owner, `owner@dogwalks.example` (MsMnY71E7V). No customers, no bookings, no sessions.
+- Users: one, the owner, `owner@dogwalking.example` (MsMnY71E7V). No customers, no bookings, no sessions.
 - Cloud Code release v1, `main.js` (206 lines): hooks `beforeSave(_User)` and the file-upload refusal; functions `me`,
   `createBooking`, `listMyBookings`, `listAllBookings`, `setBookingDone`.
 
@@ -203,7 +203,7 @@ lines of `npm run check:backend` exercise every function and both hooks on the l
    "Allow client class creation" or similar). Until then anyone with the site's public keys can create new, unrelated
    classes and rows in the database. It does not open bookings, accounts or the owner role. Afterwards
    `npm run check:backend` should print 63 passed, 0 failed.
-2. The owner login is a placeholder email (`owner@dogwalks.example`) with a generated password in
+2. The owner login is a placeholder email (`owner@dogwalking.example`) with a generated password in
    `.credentials.local.json`. Change the email to the real one (dashboard, `_User` row, both `username` and `email`,
    lower case) and keep the password somewhere safe. Until the email is real, a password reset is not possible.
 3. Put the site online (not done here, on purpose) and try it once in a real browser: no browser was used in this step.

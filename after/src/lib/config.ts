@@ -1,5 +1,5 @@
 /**
- * Which Back4app app the site talks to: "dog-walks-lab".
+ * Which Back4app app the site talks to: "dog-walking-example".
  *
  * These values are public by design: every visitor's browser needs them, and they only let
  * a browser do what the server's permissions allow. The app's master key is a different

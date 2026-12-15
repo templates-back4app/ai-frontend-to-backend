@@ -25,9 +25,9 @@ export default function Layout() {
 
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link to="/" className="brand" aria-label="Dog Walks home">
+          <Link to="/" className="brand" aria-label="Example Dog Walking home">
             <span className="brand__mark"><PawIcon /></span>
-            <span className="brand__name">Dog Walks</span>
+            <span className="brand__name">Example Dog Walking</span>
           </Link>
 
           <nav className="site-nav" aria-label="Main">
@@ -69,9 +69,9 @@ export default function Layout() {
         <div className="container site-footer__inner">
           <span className="brand brand--footer">
             <span className="brand__mark"><PawIcon /></span>
-            <span className="brand__name">Dog Walks</span>
+            <span className="brand__name">Example Dog Walking</span>
           </span>
-          <span>© {new Date().getFullYear()} Dog Walks</span>
+          <span>© {new Date().getFullYear()} Example Dog Walking</span>
         </div>
       </footer>
     </div>

@@ -72,7 +72,7 @@ export default function Login() {
         </form>
 
         <p className="form-footer">
-          New to Dog Walks? <Link to="/signup" state={location.state}>Create an account</Link>
+          New to Example Dog Walking? <Link to="/signup" state={location.state}>Create an account</Link>
         </p>
       </div>
 

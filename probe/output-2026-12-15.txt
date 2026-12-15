@@ -1,4 +1,4 @@
-probe of https://parseapi.back4app.com started 2026-12-15T13:26:27.234Z
+probe of https://parseapi.back4app.com started 2026-12-15T13:39:54.352Z
 PASS  [anonymous] list bookings straight from the table — HTTP 400 code 119 "Permission denied"
 PASS  [anonymous] write a booking straight into the table — HTTP 400 code 119 "Permission denied"
 PASS  [anonymous] list users — HTTP 400 code 119 "Permission denied"
@@ -29,7 +29,7 @@ PASS  [customer vs owner] A writes role: "owner" on their own user record — HT
 PASS  [customer vs owner] A lists roles — HTTP 400 code 119 "Permission denied"
 PASS  [customer vs owner] A creates a role — HTTP 400 code 119 "Permission denied"
 PASS  [owner] owner logs in — HTTP 200
-PASS  [owner] owner sees bookings made on other devices — owner sees 5 booking(s), A's: true, B's: true
+PASS  [owner] owner sees bookings made on other devices — owner sees 6 booking(s), A's: true, B's: true
 PASS  [owner] each booking carries the customer’s name — customerName = Probe a
 PASS  [owner] owner marks A's walk as done — HTTP 200 status = done
 PASS  [owner] A sees the walk as done — status = done
@@ -38,6 +38,6 @@ PASS  [bundle] owner password is not in the built JavaScript — occurrences: 0
 PASS  [bundle] owner email is not in the built JavaScript — occurrences: 0
 PASS  [bundle] master key is not in the built JavaScript — occurrences: 0
 PASS  [bundle] app id is in the built JavaScript (public by design) — occurrences: 1
-time  listMyBookings as a customer, 20 calls: median 417 ms (min 407, max 512)
+time  listMyBookings as a customer, 20 calls: median 423 ms (min 405, max 512)
 
 38 passed, 1 failed

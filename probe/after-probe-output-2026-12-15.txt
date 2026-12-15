@@ -4,9 +4,9 @@ PROBE {
   "ownerSeesThisCustomersBooking": true,
   "customerAsksForAllBookings": "refused: Your account is not allowed to do that.",
   "storageKeys": [
-    "dogwalks.session.v2"
+    "dogwalking.session.v2"
   ],
   "afterEditingRoleInStorage": "refused: Your account is not allowed to do that.",
   "whoTheServerSaysTheCustomerIs": "customer"
 }
- ✓ src/lib/after-probe.test.ts > probe 6025ms
+ ✓ src/lib/after-probe.test.ts > probe 5655ms
