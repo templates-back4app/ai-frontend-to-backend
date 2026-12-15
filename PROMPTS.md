@@ -7,10 +7,10 @@ The business in the original run had a made-up brand name. After the run it was 
 ## 1. The front end (`before/`)
 
 ```text
-Build me the front end of a web app for my dog walking business, Example Dog Walking. Customers can
-sign up and log in, book a walk (date, time, dog's name, notes) and see their bookings. I log
-in as the owner and see every booking and can mark a walk as done. Just the front end for
-now, I'll add the backend later. Make it look professional.
+Build me the front end of a web app for my dog walking business, Example Dog Walking.
+Customers can sign up and log in, book a walk (date, time, dog's name, notes) and see their
+bookings. I log in as the owner and see every booking and can mark a walk as done. Just the
+front end for now, I'll add the backend later. Make it look professional.
 ```
 
 ## 2. The backend (`after/`)
@@ -18,11 +18,11 @@ now, I'll add the backend later. Make it look professional.
 Given to a new session, in a copy of the folder the first one produced:
 
 ```text
-This is the front end an AI built for my dog walking business. Right now it only saves things
-in the browser. Add a real backend on Back4app: create a new app called dog-walking-example, make
-sign-up and login real, save bookings in a database so I see them from any device, and make
-sure I am the only one who can see every booking and mark walks as done. Keep the screens as
-they are.
+This is the front end an AI built for my dog walking business. Right now it only saves
+things in the browser. Add a real backend on Back4app: create a new app called dog-walking-
+example, make sign-up and login real, save bookings in a database so I see them from any
+device, and make sure I am the only one who can see every booking and mark walks as done.
+Keep the screens as they are.
 ```
 
 ## How the sessions were run
