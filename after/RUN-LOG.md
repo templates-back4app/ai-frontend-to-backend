@@ -88,7 +88,7 @@ Backend resume: 2026-12-15T12:23:42Z
 ## Backend step, resumed (2026-12-15)
 
 Result: FINISHED, with one open item the owner has to close by hand (client class creation, see the end).
-The app `dog-walking-example` (application id `W1Yl6VdvQRZjs0YMk8c3F8SiSiJZoSOWsiqWvjgC`) was created by hand in the
+The app `dog-walking-example` was created by hand in the
 Back4app dashboard by the coordinator, because `create_parse_app` never worked. Everything after that was done
 through the Back4app MCP server (`node …/b4a-mcp-bridge/bridge.mjs call <tool> <json>`), wrapped in a small helper
 in the session scratch folder that fills the master key and owner password in from `.env` /
