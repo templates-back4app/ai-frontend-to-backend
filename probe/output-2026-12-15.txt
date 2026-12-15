@@ -1,0 +1,43 @@
+probe of https://parseapi.back4app.com started 2026-12-15T12:35:12.411Z
+PASS  [anonymous] list bookings straight from the table — HTTP 400 code 119 "Permission denied"
+PASS  [anonymous] write a booking straight into the table — HTTP 400 code 119 "Permission denied"
+PASS  [anonymous] list users — HTTP 400 code 119 "Permission denied"
+PASS  [anonymous] list roles — HTTP 400 code 119 "Permission denied"
+PASS  [anonymous] read the schema — HTTP 403 "Permission denied"
+PASS  [anonymous] call listAllBookings — HTTP 400 code 209 "Please log in to continue."
+PASS  [anonymous] call createBooking — HTTP 400 code 209 "Please log in to continue."
+FAIL  [anonymous] create a brand-new table by writing to it — HTTP 201
+PASS  [sign-up] customer A signs up — HTTP 201
+PASS  [sign-up] customer B signs up — HTTP 201
+PASS  [sign-up] sign-up that sends role: "owner" is refused — HTTP 400 code 142 "Sign-up only takes a name, an email and a password."
+PASS  [sign-up] a 5-character password is refused — HTTP 400 code 142 "Your password needs at least 8 characters."
+PASS  [customer] A books a walk — HTTP 200 booking created
+PASS  [customer] B books a walk — HTTP 200
+PASS  [customer] a walk dated 2001 is refused — HTTP 400 code 142 "Please choose a date and time in the future."
+PASS  [customer] A sees only their own booking — A sees 1 booking(s)
+PASS  [customer] B's list does not contain A's booking — B sees 1 booking(s)
+PASS  [customer] A reads their own booking straight from the table — HTTP 400 code 119 "Permission denied"
+PASS  [customer] B reads A's booking straight from the table — HTTP 400 code 119 "Permission denied"
+PASS  [customer] A lists bookings straight from the table — HTTP 400 code 119 "Permission denied"
+PASS  [customer] A edits their booking straight in the table — HTTP 400 code 119 "Permission denied"
+PASS  [customer] A reads B's user record — HTTP 400 code 119 "Permission denied"
+PASS  [customer] A lists users — HTTP 400 code 119 "Permission denied"
+PASS  [customer vs owner] A asks for every booking — HTTP 400 code 119 "Your account is not allowed to do that."
+PASS  [customer vs owner] A marks B's walk as done — HTTP 400 code 119 "Your account is not allowed to do that."
+PASS  [customer vs owner] A marks their own walk as done — HTTP 400 code 119 "Your account is not allowed to do that."
+PASS  [customer vs owner] A writes role: "owner" on their own user record — HTTP 400 code 119 "Permission denied"; me.role afterwards = customer; listAllBookings afterwards: HTTP 400 code 119 "Your account is not allowed to do that."
+PASS  [customer vs owner] A lists roles — HTTP 400 code 119 "Permission denied"
+PASS  [customer vs owner] A creates a role — HTTP 400 code 119 "Permission denied"
+PASS  [owner] owner logs in — HTTP 200
+PASS  [owner] owner sees bookings made on other devices — owner sees 2 booking(s), A's: true, B's: true
+PASS  [owner] each booking carries the customer’s name — customerName = Probe a
+PASS  [owner] owner marks A's walk as done — HTTP 200 status = done
+PASS  [owner] A sees the walk as done — status = done
+PASS  [owner] the owner account cannot book a walk — HTTP 400 code 119 "Your account is not allowed to do that."
+PASS  [bundle] owner password is not in the built JavaScript — occurrences: 0
+PASS  [bundle] owner email is not in the built JavaScript — occurrences: 0
+PASS  [bundle] master key is not in the built JavaScript — occurrences: 0
+PASS  [bundle] app id is in the built JavaScript (public by design) — occurrences: 1
+time  listMyBookings as a customer, 20 calls: median 415 ms (min 405, max 443)
+
+38 passed, 1 failed

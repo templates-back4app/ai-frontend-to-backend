@@ -1,0 +1,12 @@
+PROBE {
+  "customerSeesOwnBookings": 1,
+  "ownerOnAnotherDeviceSees": 0,
+  "customerAsksForAllBookings": "refused: Your account is not allowed to do that.",
+  "afterEditingRoleInStorage": "returned 1",
+  "storageKeys": [
+    "happytails.users.v1",
+    "happytails.bookings.v1",
+    "happytails.session.v1"
+  ]
+}
+ ✓ src/lib/before-probe.test.ts > probe 43ms
